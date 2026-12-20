@@ -1,6 +1,6 @@
 # k-http-upload
 
-K0439 · 可恢复上传 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0439 · 可恢复上传 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 可恢复分片上传状态机：严格偏移连续性、单分片限额、总长越界防护及非零校验和门控完成。
 
@@ -11,7 +11,7 @@ K0439 · 可恢复上传 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_upload;`：
 
 ```sh
-k add kense-labs/k-http-upload --version "^0.1.0"
+k add kense-labs/k-http-upload --version "^0.1.1"
 k lock
 k audit
 ```
