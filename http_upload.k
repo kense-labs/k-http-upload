@@ -1,6 +1,6 @@
 namespace http_upload;
 import std;
-import .internal.core;
+import .internal.http_upload_core;
 
 struct UploadState {
     total_size: i64  = 0,
@@ -52,7 +52,7 @@ fn upload_part(st: UploadState&, offset: i64, part_len: i64, checksum: u64) -> U
     }
     st.uploaded += part_len;
     st.parts += 1;
-    st.digest = core::mix_checksum(st.digest, checksum, part_len);
+    st.digest = http_upload_core::mix_checksum(st.digest, checksum, part_len);
     st.completed = st.uploaded == st.total_size;
     return UploadResult {
         ok:        true,

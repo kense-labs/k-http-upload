@@ -1,4 +1,4 @@
-namespace core;
+namespace http_upload_core;
 import std;
 
 fn mix_checksum(acc: u64, part_crc: u64, part_len: i64) -> u64 {
