@@ -26,5 +26,13 @@ fn main() {
     var b = http_upload::new_upload(50, 50);
     assert(http_upload::upload_part(a, 0, 50, 0x999).ok && http_upload::upload_part(b, 0, 50, 0x999).ok);
     assert(a.digest == b.digest);
+    // diagnostic coverage
+    assert(http_upload::upload_diagnostic(0) == "ok");
+    assert(http_upload::upload_diagnostic(1) == "invalid_upload_config_or_completed");
+    assert(http_upload::upload_diagnostic(2) == "offset_continuity_mismatch");
+    assert(http_upload::upload_diagnostic(3) == "invalid_part_length");
+    assert(http_upload::upload_diagnostic(4) == "missing_part_checksum");
+    assert(http_upload::upload_diagnostic(99) == "unknown_upload_error");
+    assert(http_upload::upload_diagnostic(-1) == "unknown_upload_error");
     print("E2E OK");
 }
