@@ -19,7 +19,7 @@ struct UploadResult {
     completed: bool = false,
 }
 
-fn new_upload(total_size: i64, max_part: i64) -> UploadState {
+inline fn new_upload(total_size: i64, max_part: i64) -> UploadState {
     return UploadState {
         total_size: total_size,
         max_part:   max_part,
@@ -28,7 +28,7 @@ fn new_upload(total_size: i64, max_part: i64) -> UploadState {
     };
 }
 
-fn upload_diagnostic(rc: i64) -> const u8[:] {
+inline fn upload_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_upload_config_or_completed"; }
     if rc == 2 { return "offset_continuity_mismatch"; }
@@ -37,7 +37,7 @@ fn upload_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_upload_error";
 }
 
-fn upload_part(st: UploadState&, offset: i64, part_len: i64, checksum: u64) -> UploadResult {
+inline fn upload_part(st: UploadState&, offset: i64, part_len: i64, checksum: u64) -> UploadResult {
     if st.total_size <= 0 || st.max_part <= 0 || st.completed {
         return UploadResult { ok: false, rc: 1, uploaded: st.uploaded, remaining: st.total_size - st.uploaded, completed: st.completed };
     }
